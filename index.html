@@ -1,55 +1,119 @@
-# informs browser to use html
 <!DOCTYPE html>
-# wraps the whole page
 <html lang="en">
-
-# page info and settings
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    # browser tab title
-    <title>Pulse | Health Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse</title>
+  <!-- Phase 2: <link rel="stylesheet" href="styles.css"> -->
+  <!-- Phase 3: <script src="app.js" defer></script> -->
 </head>
-
-# what users see
 <body>
 
-    <header>
-        <h1>Pulse | Health Dashboard</h1>
+  <header class="app-header">
+    <p><time id="today-date" datetime="2026-12-22">Tuesday, December 22</time></p>
+    <h1>Summary</h1>
+  </header>
 
-        <nav>
-            <a href="#overview">Overview</a>
-            <a href="#trends">Trends</a>
-            <a href="#add-record">Add Record</a>
-        </nav>
-    </header>
+  <nav class="app-nav" aria-label="Main">
+    <ul>
+      <li><a href="#log">Log</a></li>
+      <li><a href="#activity">Activity</a></li>
+      <li><a href="#metrics">Metrics</a></li>
+      <li><a href="#trends">Trends</a></li>
+    </ul>
+  </nav>
 
-    <main>
-        
-        <section id="overview">
-            <h2>Your Health Overview</h2>
-            <p>Your personal health dashboard.</p>
+  <main>
+    <section id="log" aria-labelledby="log-title">
+      <h2 id="log-title">Log data</h2>
 
-            <h3>Today's Metrics</h3>
-            <p>Sleep: 7.5 hours</p>
-            <p>Resting Heart Rate: 65 bpm</p>
-            <p>Daily Steps: 8,200</p>
-        </section>
+      <form id="log-form">
+        <label for="metric">Metric</label>
+        <select id="metric" name="metric">
+          <option value="steps">Steps</option>
+          <option value="heart-rate">Heart rate (bpm)</option>
+          <option value="sleep">Sleep (hours)</option>
+          <option value="water">Water (glasses)</option>
+        </select>
 
-        <section id="trends">
-            <h2>Weekly Trends</h2>
-        </section>
+        <label for="amount">Amount</label>
+        <input id="amount" name="amount" type="number" min="0" step="0.1" required>
 
-        <section id="add-record">
-            <h2>Add a Health Record</h2>
-        </section>
-        
-    </main>
+        <button type="submit">Add entry</button>
+      </form>
+    </section>
 
-    <footer>
-        <p>Pulse Health Dashboard © 2026</p>
-        <p>Personal health data, simplified.</p>
-    </footer>
-    
+    <section id="activity" aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity</h2>
+
+      <!-- Activity rings go here (SVG, added in phase 2) -->
+      <div class="rings" aria-hidden="true"></div>
+
+      <ul class="ring-stats">
+        <li data-metric="move">
+          <h3>Move</h3>
+          <p><span class="value">320</span> / <span class="goal">500</span> kcal</p>
+          <progress value="320" max="500" aria-label="Move progress"></progress>
+        </li>
+        <li data-metric="exercise">
+          <h3>Exercise</h3>
+          <p><span class="value">18</span> / <span class="goal">30</span> min</p>
+          <progress value="18" max="30" aria-label="Exercise progress"></progress>
+        </li>
+        <li data-metric="stand">
+          <h3>Stand</h3>
+          <p><span class="value">7</span> / <span class="goal">12</span> hours</p>
+          <progress value="7" max="12" aria-label="Stand progress"></progress>
+        </li>
+      </ul>
+    </section>
+
+    <section id="metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Metrics</h2>
+
+      <article class="card" data-metric="steps">
+        <h3>Steps</h3>
+        <p><span class="value">6,482</span> steps</p>
+      </article>
+
+      <article class="card" data-metric="heart-rate">
+        <h3>Heart rate</h3>
+        <p><span class="value">72</span> bpm</p>
+      </article>
+
+      <article class="card" data-metric="sleep">
+        <h3>Sleep</h3>
+        <p><span class="value">7.4</span> hours</p>
+      </article>
+
+      <article class="card" data-metric="water">
+        <h3>Water</h3>
+        <p><span class="value">5</span> glasses</p>
+      </article>
+    </section>
+
+    <section id="trends" aria-labelledby="trends-title">
+      <h2 id="trends-title">Weekly steps</h2>
+
+      <!-- Chart goes here; the table holds the data for it -->
+      <div class="chart"></div>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Steps</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Wed</th><td>7,210</td></tr>
+          <tr><th scope="row">Thu</th><td>5,980</td></tr>
+          <tr><th scope="row">Fri</th><td>8,430</td></tr>
+          <tr><th scope="row">Sat</th><td>10,120</td></tr>
+          <tr><th scope="row">Sun</th><td>4,300</td></tr>
+          <tr><th scope="row">Mon</th><td>7,760</td></tr>
+          <tr><th scope="row">Tue</th><td>6,482</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
 </body>
 </html>
