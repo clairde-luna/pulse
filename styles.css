@@ -75,6 +75,15 @@ dialog button { margin-top: 20px; margin-right: 8px; }
 
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
+/* Sticky sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: start; /* stops the grid stretching it */
+  overflow-y: auto;
+}
+
 /* Phones */
 @media (max-width: 720px) {
   body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
