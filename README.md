@@ -1,31 +1,48 @@
-Pulse is an introductory health dashboard inspired by Apple Health, built with HTML, CSS and JavaScript.
-
-# Features
-
-The HTML skeleton includes:
-
-- **Log data:** a form for steps, heart rate, sleep and water
-- **Activity:** Move, Exercise and Stand progress
-- **Metrics:** cards for steps, heart rate, sleep and water
-- **Trends:** weekly steps in a table, with space for a chart
-
-All values are placeholders. The form does not save entries yet.
-
-# Running it
-
-Open index.html in a web browser. There is nothing to install.
-
-# Roadmap
-[x] Phase 1: HTML skeleton
-[x] Phase 2: Design the layout in Figma, then translate it into styles.css
-[ ] Phase 3: Add interactivity in app.js
-Show today's date
-Update the metric cards from the form
-Save entries with localStorage
-Draw the activity rings and weekly chart
-Project structure
+# Pulse
+ 
+Pulse is an introductory health dashboard for logging sleep, resting heart rate, daily steps and activity, built with HTML, CSS and JavaScript.
+ 
+**Live site:** https://clairde-luna.github.io/pulse/
+ 
+## Features
+ 
+- **Add record:** enter one day's values in a pop-up form
+- **Metric cards:** averages of your 7 latest records
+- **Sleep trend:** a chart of sleep across those records
+- **Records table:** every entry, newest first
+- **Responsive layout:** a sticky sidebar on wider screens and a stacked layout on phones
+ 
+## Using it
+ 
+1. Select **Add record**.
+2. Choose a date, fill in the four values and select **Save record**.
+3. To correct an entry, save a new record with the same date.
+ 
+Records are saved in your browser with `localStorage`. They are not uploaded or synced to other devices, and clearing your browser's site data removes them.
+ 
+## Running it locally
+ 
+Download the files into one folder and open `index.html` in a web browser. There is nothing to install.
+ 
+## How it was built
+ 
+- [x] **Phase 1:** HTML skeleton
+- [x] **Phase 2:** Visual design and CSS
+- [x] **Phase 3:** JavaScript
+ 
+## Project structure
+ 
+```
 pulse/
 ├── index.html
-├── README.md
-├── styles.css   (phase 2)
-└── app.js       (phase 3)
+├── styles.css
+├── script.js
+└── README.md
+```
+ 
+## Possible improvements
+ 
+- Edit and delete buttons for records
+- Trend charts for the other metrics
+- Goal progress
+- A monthly view
