@@ -88,6 +88,7 @@ dialog button { margin-top: 20px; margin-right: 8px; }
 @media (max-width: 720px) {
   body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar { padding: 12px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar { position: static; height: auto; }
   .logo { padding-bottom: 8px; }
   nav ul { display: flex; flex-wrap: wrap; }
   main { padding: 20px 16px; }
