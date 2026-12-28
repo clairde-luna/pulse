@@ -17,7 +17,7 @@ Open index.html in a web browser. There is nothing to install.
 
 # Roadmap
 [x] Phase 1: HTML skeleton
-[ ] Phase 2: Design the layout in Figma, then translate it into styles.css
+[x] Phase 2: Design the layout in Figma, then translate it into styles.css
 [ ] Phase 3: Add interactivity in app.js
 Show today's date
 Update the metric cards from the form
