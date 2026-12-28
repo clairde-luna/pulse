@@ -29,23 +29,23 @@
 
     <section class="metrics" aria-labelledby="metrics-title">
       <h2 id="metrics-title">Your metrics</h2>
-      <p>Average per logged day, Dec 21–27, 2026 (sample data)</p>
+      <p>Average per logged day</p>
 
         <article class="card" data-metric="sleep">
           <h3>Sleep</h3>
-          <p><span class="value">7.5</span> hrs</p>
+          <p><span class="value">–</span> hrs</p>
         </article>
         <article class="card" data-metric="heart-rate">
           <h3>Resting heart rate</h3>
-          <p><span class="value">65</span> bpm</p>
+          <p><span class="value">–</span> bpm</p>
         </article>
         <article class="card" data-metric="steps">
           <h3>Daily steps</h3>
-          <p><span class="value">8,460</span> steps</p>
+          <p><span class="value">–</span> steps</p>
         </article>
         <article class="card" data-metric="activity">
           <h3>Activity</h3>
-          <p><span class="value">41</span> min</p>
+          <p><span class="value">–</span> min</p>
         </article>
     </section>
 
@@ -55,15 +55,8 @@
         <!-- Line chart goes here -->
         <div class="chart"></div>
         <figcaption>Sleep duration in hours</figcaption>
-        <ul class="chart-data">
-          <li>Mon: 6.5 hrs</li>
-          <li>Tue: 7.5 hrs</li>
-          <li>Wed: 7.1 hrs</li>
-          <li>Thu: 8.2 hrs</li>
-          <li>Fri: 7.3 hrs</li>
-          <li>Sat: 8.3 hrs</li>
-          <li>Sun: 7.8 hrs</li>
-        </ul>
+        <ul class="chart-data"></ul>
+        <p class="empty">No sleep logged yet.</p>
       </figure>
     </section>
 
@@ -76,21 +69,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row"><time datetime="2026-12-27">Dec 27, 2026</time></th>
-            <td>7.8 hrs</td><td>62 bpm</td><td>8,480 steps</td><td>44 min</td>
-          </tr>
-          <tr>
-            <th scope="row"><time datetime="2026-12-26">Dec 26, 2026</time></th>
-            <td>8.3 hrs</td><td>61 bpm</td><td>9,980 steps</td><td>49 min</td>
-          </tr>
-          <tr>
-            <th scope="row"><time datetime="2026-12-25">Dec 25, 2026</time></th>
-            <td>7.3 hrs</td><td>65 bpm</td><td>7,290 steps</td><td>36 min</td>
-          </tr>
-          <tr>
-            <th scope="row"><time datetime="2026-12-24">Dec 24, 2026</time></th>
-            <td>8.2 hrs</td><td>63 bpm</td><td>10,420 steps</td><td>52 min</td>
+          <tr class="empty">
+            <td colspan="5">No records yet. Select “Add record” to create your first one.</td>
           </tr>
         </tbody>
       </table>
