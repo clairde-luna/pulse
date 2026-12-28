@@ -1,1 +1,88 @@
+/* Variables: change these to match your Figma styles */
+:root {
+  --text: #22385e;
+  --muted: #56657d;
+  --primary: #3b6093;
+  --tint: #eaf1fa;
+  --bg: #f4f6fa;
+  --card: #fff;
+  --border: #e1e6ef;
+  --radius: 16px;
+}
 
+/* Base */
+* { box-sizing: border-box; margin: 0; }
+body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Sidebar */
+.sidebar { padding: 24px 12px; background: var(--card); border-right: 1px solid var(--border); }
+.logo { padding: 0 12px 32px; font-size: 1.75rem; font-weight: 800; }
+.logo::after { content: "."; color: var(--primary); }
+nav ul { padding: 0; list-style: none; }
+nav a { display: block; padding: 12px; border-radius: 10px; color: var(--muted); font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: var(--tint); color: var(--primary); }
+
+/* Layout */
+main { width: 100%; max-width: 1200px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
+header { display: flex; flex-wrap: wrap; align-items: end; column-gap: 24px; }
+h1 { width: 100%; font-size: 2.5rem; letter-spacing: -0.02em; }
+header p { flex: 1; color: var(--muted); }
+h2 { font-size: 1.25rem; }
+
+button { padding: 12px 20px; border: 1px solid var(--primary); border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; background: var(--card); color: var(--primary); }
+header button, button[type="submit"] { background: var(--primary); color: #fff; }
+header button::before { content: "+ "; }
+
+/* Metric cards */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.metrics > h2, .metrics > p { grid-column: 1 / -1; }
+.metrics > p { margin-top: -16px; color: var(--muted); }
+.card, #trends, #records { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.card { --accent: #6455a8; border-top: 4px solid var(--accent); }
+.card h3 { font-size: 1rem; color: var(--accent); }
+.value { font-size: 2.25rem; font-weight: 800; }
+[data-metric="heart-rate"] { --accent: #9c4460; }
+[data-metric="steps"] { --accent: #3b7263; }
+[data-metric="activity"] { --accent: #8c5b2b; }
+
+/* Trend: placeholder until the chart is drawn in JavaScript */
+figure { margin-top: 16px; }
+.chart { height: 220px; border-radius: 10px; background: repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 55px); }
+figcaption { color: var(--muted); }
+.chart-data { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 0; list-style: none; }
+.chart-data li { padding: 4px 10px; border-radius: 8px; background: #efecf9; color: #6455a8; }
+
+/* Records table */
+#records { overflow-x: auto; }
+table { width: 100%; margin-top: 16px; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+thead th { background: var(--bg); color: var(--muted); }
+
+/* Add record pop-up */
+dialog { width: min(400px, 92vw); margin: auto; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); background: var(--card); }
+dialog::backdrop { background: rgb(20 30 50 / 0.4); }
+dialog p { margin-top: 12px; }
+label { display: block; font-weight: 600; }
+input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+dialog button { margin-top: 20px; margin-right: 8px; }
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Phones */
+@media (max-width: 720px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sidebar { padding: 12px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .logo { padding-bottom: 8px; }
+  nav ul { display: flex; flex-wrap: wrap; }
+  main { padding: 20px 16px; }
+  header button { width: 100%; margin-top: 16px; }
+  header p { flex-basis: 100%; }
+}
