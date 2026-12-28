@@ -9,111 +9,121 @@
 </head>
 <body>
 
-  <header class="app-header">
-    <p><time id="today-date" datetime="2026-12-22">Tuesday, December 22</time></p>
-    <h1>Summary</h1>
-  </header>
-
-  <nav class="app-nav" aria-label="Main">
-    <ul>
-      <li><a href="#log">Log</a></li>
-      <li><a href="#activity">Activity</a></li>
-      <li><a href="#metrics">Metrics</a></li>
-      <li><a href="#trends">Trends</a></li>
-    </ul>
-  </nav>
+  <aside class="sidebar">
+    <p class="logo">Pulse</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#overview" aria-current="page">Overview</a></li>
+        <li><a href="#trends">Trends</a></li>
+        <li><a href="#records">Health records</a></li>
+      </ul>
+    </nav>
+  </aside>
 
   <main>
-    <section id="log" aria-labelledby="log-title">
-      <h2 id="log-title">Log data</h2>
+    <header id="overview">
+      <h1>Health overview</h1>
+      <p>A clear view of your everyday health metrics.</p>
+      <button type="button" popovertarget="record-dialog">Add record</button>
+    </header>
 
-      <form id="log-form">
-        <label for="metric">Metric</label>
-        <select id="metric" name="metric">
-          <option value="steps">Steps</option>
-          <option value="heart-rate">Heart rate (bpm)</option>
-          <option value="sleep">Sleep (hours)</option>
-          <option value="water">Water (glasses)</option>
-        </select>
+    <section class="metrics" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">Your metrics</h2>
+      <p>Average per logged day, Dec 21–27, 2026 (sample data)</p>
 
-        <label for="amount">Amount</label>
-        <input id="amount" name="amount" type="number" min="0" step="0.1" required>
-
-        <button type="submit">Add entry</button>
-      </form>
-    </section>
-
-    <section id="activity" aria-labelledby="activity-title">
-      <h2 id="activity-title">Activity</h2>
-
-      <!-- Activity rings go here (SVG, added in phase 2) -->
-      <div class="rings" aria-hidden="true"></div>
-
-      <ul class="ring-stats">
-        <li data-metric="move">
-          <h3>Move</h3>
-          <p><span class="value">320</span> / <span class="goal">500</span> kcal</p>
-          <progress value="320" max="500" aria-label="Move progress"></progress>
-        </li>
-        <li data-metric="exercise">
-          <h3>Exercise</h3>
-          <p><span class="value">18</span> / <span class="goal">30</span> min</p>
-          <progress value="18" max="30" aria-label="Exercise progress"></progress>
-        </li>
-        <li data-metric="stand">
-          <h3>Stand</h3>
-          <p><span class="value">7</span> / <span class="goal">12</span> hours</p>
-          <progress value="7" max="12" aria-label="Stand progress"></progress>
-        </li>
-      </ul>
-    </section>
-
-    <section id="metrics" aria-labelledby="metrics-title">
-      <h2 id="metrics-title">Metrics</h2>
-
-      <article class="card" data-metric="steps">
-        <h3>Steps</h3>
-        <p><span class="value">6,482</span> steps</p>
-      </article>
-
-      <article class="card" data-metric="heart-rate">
-        <h3>Heart rate</h3>
-        <p><span class="value">72</span> bpm</p>
-      </article>
-
-      <article class="card" data-metric="sleep">
-        <h3>Sleep</h3>
-        <p><span class="value">7.4</span> hours</p>
-      </article>
-
-      <article class="card" data-metric="water">
-        <h3>Water</h3>
-        <p><span class="value">5</span> glasses</p>
-      </article>
+        <article class="card" data-metric="sleep">
+          <h3>Sleep</h3>
+          <p><span class="value">7.5</span> hrs</p>
+        </article>
+        <article class="card" data-metric="heart-rate">
+          <h3>Resting heart rate</h3>
+          <p><span class="value">65</span> bpm</p>
+        </article>
+        <article class="card" data-metric="steps">
+          <h3>Daily steps</h3>
+          <p><span class="value">8,460</span> steps</p>
+        </article>
+        <article class="card" data-metric="activity">
+          <h3>Activity</h3>
+          <p><span class="value">41</span> min</p>
+        </article>
     </section>
 
     <section id="trends" aria-labelledby="trends-title">
-      <h2 id="trends-title">Weekly steps</h2>
+      <h2 id="trends-title">Sleep trend</h2>
+      <figure>
+        <!-- Line chart goes here -->
+        <div class="chart"></div>
+        <figcaption>Sleep duration in hours</figcaption>
+        <ul class="chart-data">
+          <li>Mon: 6.5 hrs</li>
+          <li>Tue: 7.5 hrs</li>
+          <li>Wed: 7.1 hrs</li>
+          <li>Thu: 8.2 hrs</li>
+          <li>Fri: 7.3 hrs</li>
+          <li>Sat: 8.3 hrs</li>
+          <li>Sun: 7.8 hrs</li>
+        </ul>
+      </figure>
+    </section>
 
-      <!-- Chart goes here; the table holds the data for it -->
-      <div class="chart"></div>
-
+    <section id="records" aria-labelledby="records-title">
+      <h2 id="records-title">Recent records</h2>
       <table>
         <thead>
-          <tr><th scope="col">Day</th><th scope="col">Steps</th></tr>
+          <tr>
+            <th scope="col">Date</th><th scope="col">Sleep</th><th scope="col">Resting heart rate</th><th scope="col">Daily steps</th><th scope="col">Activity</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Wed</th><td>7,210</td></tr>
-          <tr><th scope="row">Thu</th><td>5,980</td></tr>
-          <tr><th scope="row">Fri</th><td>8,430</td></tr>
-          <tr><th scope="row">Sat</th><td>10,120</td></tr>
-          <tr><th scope="row">Sun</th><td>4,300</td></tr>
-          <tr><th scope="row">Mon</th><td>7,760</td></tr>
-          <tr><th scope="row">Tue</th><td>6,482</td></tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-27">Dec 27, 2026</time></th>
+            <td>7.8 hrs</td><td>62 bpm</td><td>8,480 steps</td><td>44 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-26">Dec 26, 2026</time></th>
+            <td>8.3 hrs</td><td>61 bpm</td><td>9,980 steps</td><td>49 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-25">Dec 25, 2026</time></th>
+            <td>7.3 hrs</td><td>65 bpm</td><td>7,290 steps</td><td>36 min</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2026-12-24">Dec 24, 2026</time></th>
+            <td>8.2 hrs</td><td>63 bpm</td><td>10,420 steps</td><td>52 min</td>
+          </tr>
         </tbody>
       </table>
     </section>
   </main>
+
+  <dialog id="record-dialog" popover aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Add record</h2>
+    <form id="record-form">
+      <p>
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" required>
+      </p>
+      <p>
+        <label for="sleep">Sleep (hours)</label>
+        <input id="sleep" name="sleep" type="number" min="0" max="24" step="0.1" required>
+      </p>
+      <p>
+        <label for="heart-rate">Resting heart rate (bpm)</label>
+        <input id="heart-rate" name="heart-rate" type="number" min="20" max="250" required>
+      </p>
+      <p>
+        <label for="steps">Daily steps</label>
+        <input id="steps" name="steps" type="number" min="0" required>
+      </p>
+      <p>
+        <label for="activity">Activity (minutes)</label>
+        <input id="activity" name="activity" type="number" min="0" max="1440" required>
+      </p>
+      <button type="submit">Save record</button>
+      <button type="button" popovertarget="record-dialog" popovertargetaction="hide">Cancel</button>
+    </form>
+  </dialog>
 
 </body>
 </html>
